@@ -68,6 +68,19 @@
 # index.html, a JavaScript iz putanje otvara pravu stranu. Putanje su
 # nabrojane poimence, da slučajno ne pokupe /api/*, /odobri ili admin.html.
 
+# Svaka vest ima svoju adresu: /vesti/<naslov>-<oznaka>. Pravilo stoji iznad
+# pravila za /vesti, jer Netlify uzima prvo koje odgovara.
+[[redirects]]
+  from = "/vesti/*"
+  to = "/.netlify/functions/vest?slug=:splat"
+  status = 200
+
+# Mapa sajta se sastavlja iz odobrenih vesti, pa se dopunjava sama.
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/sitemap"
+  status = 200
+
 [[redirects]]
   from = "/vesti"
   to = "/index.html"
