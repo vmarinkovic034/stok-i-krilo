@@ -1645,15 +1645,15 @@ function renderHero() {
     const idx = newsItems.indexOf(n);
     const isLast = i === sides.length - 1;
     return `
-      <div class="${isLast ? '' : 'border-b border-gray-100 pb-4'} cursor-pointer card-hover px-1" onclick="openArticle(${idx})">
+      <a href="${adresaVesti(n)}" class="block text-inherit no-underline ${isLast ? '' : 'border-b border-gray-100 pb-4'} cursor-pointer card-hover px-1" onclick="return otvoriVest(event, ${idx})">
         <div class="tag mb-1" style="color:${tagColor(n.cat)}">${n.catLabel}</div>
         <h3 class="font-serif text-gray-900 text-lg font-bold leading-snug hover:text-brand">${n.title}</h3>
         <p class="text-gray-400 text-xs mt-1">${n.date} · ${n.source}</p>
-      </div>`;
+      </a>`;
   }).join('');
 
   document.getElementById('hero-section').innerHTML = `
-    <div class="lg:col-span-2 card-hover cursor-pointer" onclick="openArticle(${featuredIdx})">
+    <a href="${adresaVesti(featured)}" class="block text-inherit no-underline lg:col-span-2 card-hover cursor-pointer" onclick="return otvoriVest(event, ${featuredIdx})">
       <div class="relative overflow-hidden" style="height:300px; ${bgStyle}">
         ${slikaHero ? '' : koricaSvg(featured, true)}
         ${heroIlustracija ? '<span class="absolute top-3 left-3 px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-white/90 bg-black/55 rounded-sm">ILUSTRACIJA</span>' : ''}
@@ -1665,9 +1665,9 @@ function renderHero() {
       <!-- Isti levi odmak kao naslov u slici (p-5 / sm:p-6), da tekst ne beži ka ivici. -->
       <div class="pt-4 pb-2 px-5 sm:px-6">
         <p class="text-gray-500 text-sm leading-relaxed">${featured.desc}</p>
-        <button class="mt-3 text-brand text-sm font-semibold hover:underline">Pročitaj više →</button>
+        <span class="mt-3 inline-block text-brand text-sm font-semibold hover:underline">Pročitaj više →</span>
       </div>
-    </div>
+    </a>
     <div class="flex flex-col gap-4">
       ${sideHtml}
     </div>`;
@@ -1838,7 +1838,7 @@ function renderNews(filter) {
       var n = filtered[i];
       var tc = tagColor(n.cat);
       var idx = newsItems.indexOf(n);
-      html += '<div class="bg-white border border-gray-100 p-5 cursor-pointer card-hover rounded-lg" onclick="openArticle(' + idx + ')">';
+      html += '<a href="' + adresaVesti(n) + '" class="block text-inherit no-underline bg-white border border-gray-100 p-5 cursor-pointer card-hover rounded-lg" onclick="return otvoriVest(event, ' + idx + ')">';
       html += vizuelVesti(n, idx, 'w-full h-32 rounded mb-3', 600);
       html += '<div class="flex items-center gap-2 mb-2">';
       html += '<span class="tag text-xs font-semibold" style="color:' + tc + '">' + (n.catLabel || '') + '</span>';
@@ -1849,7 +1849,7 @@ function renderNews(filter) {
       html += '<div class="flex items-center justify-between">';
       html += '<span class="text-xs text-gray-400">' + (n.read || '') + ' čitanja</span>';
       html += '<span class="text-brand text-xs font-semibold">Čitaj →</span>';
-      html += '</div></div>';
+      html += '</div></a>';
     }
     grid.innerHTML = html;
   } catch(e) { console.error('renderNews error:', e); }
@@ -2274,8 +2274,41 @@ function nadjiVest(oznaka) {
   return -1;
 }
 
+// Slug se računa isto ovde i u netlify/functions/vest.mjs. Ako se te dve
+// funkcije raziđu, portal vodi na adresu koju server ne prepoznaje.
+function uSlug(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/č|ć/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z')
+    .replace(/đ/g, 'dj').replace(/dž/g, 'dz')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 70)
+    .replace(/-+$/, '');
+}
+
+// Vest ima svoju adresu. Ranije je link nosio #vest-<oznaka>, a pretraživač
+// sve posle tarabe ignoriše — nijedna vest nije bila u pretrazi, a podeljen
+// link je otvarao naslovnu bez naslova i slike te vesti.
+function adresaVesti(n) {
+  if (!n || !n.id) return '/vesti';
+  return '/vesti/' + (uSlug(n.title) || 'vest') + '-' + encodeURIComponent(n.id);
+}
+
 function articleUrl(i) {
-  return location.origin + location.pathname + '#vest-' + oznakaVesti(i);
+  const n = newsItems[i];
+  return n && n.id ? location.origin + adresaVesti(n)
+                   : location.origin + location.pathname + '#vest-' + oznakaVesti(i);
+}
+
+// Kartica vesti je pravi link, da ga pretraživač vidi i da čitalac može da
+// otvori vest u novoj kartici. Običan klik ostaje na portalu i otvara preklop.
+function otvoriVest(e, i) {
+  if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return true;
+  if (e) e.preventDefault();
+  openArticle(i);
+  return false;
 }
 
 function openArticle(i) {
@@ -2325,7 +2358,23 @@ function openArticle(i) {
     </div>
   `;
   document.getElementById('article-modal').classList.add('open');
-  history.replaceState(null, '', '#vest-' + oznakaVesti(i));
+  // Adresa, naslov i opis prate otvorenu vest. Ko kopira adresu iz polja za
+  // adresu dobija link ka toj vesti, a ne ka strani sa koje ju je otvorio.
+  if (n.id) {
+    const adresa = adresaVesti(n);
+    history.replaceState({ vest: n.id }, '', adresa);
+    document.title = n.title + ' — ŠTOK I KRILO';
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', (n.desc || '').slice(0, 300));
+    const kanon = document.querySelector('link[rel="canonical"]');
+    if (kanon) kanon.setAttribute('href', 'https://stokikrilo.com' + adresa);
+    const ogU = document.querySelector('meta[property="og:url"]');
+    if (ogU) ogU.setAttribute('content', 'https://stokikrilo.com' + adresa);
+    const ogT = document.querySelector('meta[property="og:title"]');
+    if (ogT) ogT.setAttribute('content', n.title);
+  } else {
+    history.replaceState(null, '', '#vest-' + oznakaVesti(i));
+  }
 }
 
 function shareTo(platform, i) {
@@ -2386,7 +2435,12 @@ function shareArticle(i) {
 function closeArticle(e) {
   if (!e || e.currentTarget === e.target) {
     document.getElementById('article-modal').classList.remove('open');
-    if (location.hash.startsWith('#vest-')) history.replaceState(null, '', location.pathname);
+    if (location.hash.startsWith('#vest-')) {
+      history.replaceState(null, '', location.pathname);
+    } else if (location.pathname.indexOf('/vesti/') === 0) {
+      history.replaceState(null, '', putanjaZa(_stranaPreVesti));
+      postaviOpis(_stranaPreVesti);
+    }
   }
 }
 
@@ -2791,6 +2845,10 @@ const OPISI = {
 
 function putanjaZa(name) { return name === 'home' ? '/' : '/' + name; }
 
+// Preklop sa vešću menja adresu u adresu te vesti. Kad se zatvori, adresa i
+// naslov se vraćaju na stranu sa koje je otvoren.
+let _stranaPreVesti = 'home';
+
 function postaviOpis(name) {
   const o = OPISI[name] || OPISI.home;
   document.title = o[0];
@@ -2821,6 +2879,7 @@ function showPage(name, bezAdrese) {
   }
 
   postaviOpis(stvarna);
+  _stranaPreVesti = stvarna;
   if (!bezAdrese) {
     const cilj = putanjaZa(stvarna);
     if (location.pathname !== cilj) history.pushState({ strana: stvarna }, '', cilj);
@@ -2991,10 +3050,19 @@ async function fetchApprovedNews() {
 // Link oblika #vest-<oznaka> otvara tu vest. Radi tek kad vesti stignu, jer
 // pre toga niz nije popunjen.
 function otvoriIzLinka() {
+  // Dva oblika linka: stari #vest-<oznaka> i adresa /vesti/<naslov>-<oznaka>.
+  // Stari se i dalje prihvata, jer je podeljen po Vajberu i mejlu.
+  let oznaka = '';
   const m = location.hash.match(/^#vest-(.+)$/);
-  if (!m) return;
-  const i = nadjiVest(m[1]);
-  if (i < 0) { console.log('deep-link: nema vesti za ' + m[1]); return; }
+  if (m) {
+    oznaka = m[1];
+  } else if (location.pathname.indexOf('/vesti/') === 0) {
+    const deo = decodeURIComponent(location.pathname.slice('/vesti/'.length).replace(/\/+$/, ''));
+    oznaka = deo.split('-').pop() || '';
+  }
+  if (!oznaka) return;
+  const i = nadjiVest(oznaka);
+  if (i < 0) { console.log('deep-link: nema vesti za ' + oznaka); return; }
   // Članak je preklop preko strane, pa se strana ne menja — inače bi link
   // oblika /kompanije#vest-x prebacio čitaoca na naslovnu.
   //
@@ -3454,7 +3522,10 @@ function initPortal() {
   // /kompanije odmah vidi direktorijum, a ne naslovnu pa onda skok.
   try {
     const deo = location.pathname.replace(/^\/+|\/+$/g, '');
-    showPage(STRANE[deo] || 'home', true);
+    // /vesti/<naslov>-<oznaka> je i dalje strana vesti; sama vest se otvara
+    // kasnije, kad spisak stigne sa servera.
+    const koren = deo.split('/')[0];
+    showPage(STRANE[deo] !== undefined ? STRANE[deo] : (STRANE[koren] !== undefined ? STRANE[koren] : 'home'), true);
   } catch(e) { console.error('strana iz adrese:', e); }
   try { renderAdStrips(); } catch(e) { console.error('renderAdStrips:', e); }
   try { updateCompanyStat(); } catch(e) { console.error('updateCompanyStat:', e); }
