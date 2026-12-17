@@ -224,6 +224,18 @@ async function posalji(e){
 </html>`;
 }
 
+function nemaVesti() {
+  return new Response(
+    '<!DOCTYPE html><html lang="sr-Latn"><head><meta charset="utf-8">' +
+    '<title>Vest nije pronađena — ŠTOK I KRILO</title><meta name="robots" content="noindex">' +
+    '<style>body{font-family:Inter,system-ui,sans-serif;background:#fafafa;color:#111;text-align:center;padding:90px 20px}' +
+    'a{color:#1a3a5c}</style></head><body><h1>Ove vesti nema</h1>' +
+    '<p>Moguće je da je adresa pogrešno prepisana.</p>' +
+    '<p><a href="/vesti">Pogledajte najnovije vesti</a></p></body></html>',
+    { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } }
+  );
+}
+
 export default async (req) => {
   const url = new URL(req.url);
   let slug = url.searchParams.get('slug') || '';
@@ -231,9 +243,10 @@ export default async (req) => {
   slug = slug.replace(/\/+$/, '');
 
   const vesti = await readJSON(KEY_APPROVED, []);
-  if (!slug || !vesti.length) {
-    return new Response(null, { status: 302, headers: { location: '/vesti' } });
-  }
+  // Bez oznake nema šta da se prikaže. Ranije je ovde stajalo preusmerenje na
+  // /vesti, a to je pravilo petlju: Netlify pravilo je hvatalo i samu stranu
+  // /vesti, pa je ona vraćala sebe u krug i strana se nije otvarala.
+  if (!slug || !vesti.length) return nemaVesti();
 
   // Oznaka vesti stoji na kraju sluga. Ako je naslov u međuvremenu ispravljen,
   // stara adresa i dalje vodi na vest, a odatle 301 na novu — podeljen link
@@ -242,17 +255,7 @@ export default async (req) => {
   let n = vesti.find(v => v && v.id === oznaka);
   if (!n) n = vesti.find(v => v && uSlug(v.title) === slug.replace(/-[^-]+$/, ''));
 
-  if (!n) {
-    return new Response(
-      '<!DOCTYPE html><html lang="sr-Latn"><head><meta charset="utf-8">' +
-      '<title>Vest nije pronađena — ŠTOK I KRILO</title><meta name="robots" content="noindex">' +
-      '<style>body{font-family:Inter,sans-serif;background:#fafafa;color:#111;text-align:center;padding:90px 20px}' +
-      'a{color:#1a3a5c}</style></head><body><h1>Ove vesti nema</h1>' +
-      '<p>Moguće je da je adresa pogrešno prepisana.</p>' +
-      '<p><a href="/vesti">Pogledajte najnovije vesti</a></p></body></html>',
-      { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } }
-    );
-  }
+  if (!n) return nemaVesti();
 
   const prava = adresaVesti(n);
   if (decodeURIComponent(url.pathname) !== decodeURIComponent(prava)) {

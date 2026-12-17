@@ -71,8 +71,8 @@
 # Svaka vest ima svoju adresu: /vesti/<naslov>-<oznaka>. Pravilo stoji iznad
 # pravila za /vesti, jer Netlify uzima prvo koje odgovara.
 [[redirects]]
-  from = "/vesti/*"
-  to = "/.netlify/functions/vest?slug=:splat"
+  from = "/vesti/:slug"
+  to = "/.netlify/functions/vest?slug=:slug"
   status = 200
 
 # Mapa sajta se sastavlja iz odobrenih vesti, pa se dopunjava sama.
