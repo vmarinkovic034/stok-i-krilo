@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ŠTOK I KRILO — industrijski portal za prozore, vrata, staklo i fasade</title>
 <meta name="description" content="Vesti, cene, tenderi i analize za proizvođače prozora, vrata, stakla i fasada na Balkanu. Svaka vest objašnjava šta znači za vaš posao." />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brend/znak-32.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/brend/znak-512.png" />
+<link rel="apple-touch-icon" href="/assets/brend/znak-180.png" />
+<meta name="theme-color" content="#17284F" />
 <link rel="canonical" href="https://stokikrilo.com/" />
 
 <meta property="og:type" content="website" />
@@ -29,7 +33,7 @@ tailwind.config = {
         serif: ['Playfair Display', 'Georgia', 'serif'],
       },
       colors: {
-        brand: { DEFAULT: '#1a3a5c', light: '#2563a8', pale: '#e8f0f8' },
+        brand: { DEFAULT: '#17284F', light: '#2E4A86', pale: '#E9EDF5' },
         up: '#16a34a',
         down: '#dc2626',
         neutral: '#6b7280',
@@ -51,33 +55,33 @@ tailwind.config = {
   .page { display: none; }
   .page.active { display: block; }
   .nav-link { position: relative; cursor: pointer; }
-  .nav-link.active { color: #1a3a5c; font-weight: 600; }
-  .nav-link.active::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: #1a3a5c; }
+  .nav-link.active { color: #17284F; font-weight: 600; }
+  .nav-link.active::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: #17284F; }
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; display: none; overflow-y: auto; }
   .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; }
   .card-hover { transition: box-shadow 0.15s, transform 0.15s; }
   .card-hover:hover { box-shadow: 0 8px 30px rgba(26,58,92,0.12); transform: translateY(-2px); }
-  .btn-primary { background: #1a3a5c; color: #fff; padding: 0.6rem 1.4rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.03em; border: none; cursor: pointer; transition: background 0.15s; }
+  .btn-primary { background: #17284F; color: #fff; padding: 0.6rem 1.4rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.03em; border: none; cursor: pointer; transition: background 0.15s; }
   .btn-primary:hover { background: #2563a8; }
-  .btn-outline { border: 1.5px solid #1a3a5c; color: #1a3a5c; padding: 0.6rem 1.4rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.03em; background: transparent; cursor: pointer; transition: all 0.15s; }
-  .btn-outline:hover { background: #1a3a5c; color: #fff; }
+  .btn-outline { border: 1.5px solid #17284F; color: #17284F; padding: 0.6rem 1.4rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.03em; background: transparent; cursor: pointer; transition: all 0.15s; }
+  .btn-outline:hover { background: #17284F; color: #fff; }
   .tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .badge-free { background: #dcfce7; color: #16a34a; padding: 2px 8px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; }
   .badge-premium { background: #fef3c7; color: #b45309; padding: 2px 8px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; }
-  .badge-verified { background: #e8f0f8; color: #1a3a5c; padding: 2px 8px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; }
+  .badge-verified { background: #e8f0f8; color: #17284F; padding: 2px 8px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; }
   .ad-section { border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; background: #f8f9fa; position: relative; }
   .ad-label { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; color: #9ca3af; text-transform: uppercase; background: #f8f9fa; padding: 0 8px; white-space: nowrap; }
   .ad-card { background: #fff; border: 1px solid #e5e7eb; transition: border-color 0.15s; cursor: pointer; }
-  .ad-card:hover { border-color: #1a3a5c; }
+  .ad-card:hover { border-color: #17284F; }
   .ad-leaderboard { background: #fff; border: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; gap: 1rem; flex-wrap: wrap; }
-  .native-ad-card { background: #fff; border: 1px solid #e5e7eb; border-left: 3px solid #1a3a5c; padding: 1.25rem; position: relative; cursor: pointer; transition: box-shadow 0.15s; }
+  .native-ad-card { background: #fff; border: 1px solid #e5e7eb; border-left: 3px solid #17284F; padding: 1.25rem; position: relative; cursor: pointer; transition: box-shadow 0.15s; }
   .native-ad-card:hover { box-shadow: 0 4px 16px rgba(26,58,92,0.1); }
   .filter-btn { padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 500; border: 1px solid #e5e7eb; background: #fff; cursor: pointer; transition: all 0.12s; }
-  .filter-btn.active, .filter-btn:hover { background: #1a3a5c; color: #fff; border-color: #1a3a5c; }
+  .filter-btn.active, .filter-btn:hover { background: #17284F; color: #fff; border-color: #17284F; }
   .period-btn { padding: 0.3rem 0.7rem; font-size: 0.78rem; font-weight: 500; border: 1px solid #e5e7eb; background: #fff; cursor: pointer; transition: all 0.12s; }
-  .period-btn.active { background: #1a3a5c; color: #fff; border-color: #1a3a5c; }
+  .period-btn.active { background: #17284F; color: #fff; border-color: #17284F; }
   input, select { outline: none; }
-  input:focus, select:focus { border-color: #1a3a5c !important; }
+  input:focus, select:focus { border-color: #17284F !important; }
   .sparkline-canvas { width: 80px !important; height: 36px !important; }
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: #f1f5f9; }
@@ -101,23 +105,18 @@ tailwind.config = {
 
 
 <!-- STICKY HEADER -->
-<header id="main-header" class="sticky top-0 z-50 bg-white border-b border-gray-200" style="border-bottom: 2px solid #1a3a5c;">
+<header id="main-header" class="sticky top-0 z-50 bg-white border-b border-gray-200" style="border-bottom: 2px solid #17284F;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6">
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
       <div class="flex-shrink-0 cursor-pointer flex items-center gap-3" onclick="showPage('home')">
-        <!-- Original mark: dva poteza, stroke-based, zaobljeni završeci -->
-        <svg width="32" height="36" viewBox="0 0 110 115" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <g transform="translate(15,10)">
-            <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M32,16 V55 H82 V94" stroke="#0E1114"/>
-              <path d="M12,34 V75 H62" stroke="#123B5D"/>
-            </g>
-          </g>
-        </svg>
+        <!-- Logotip: znak i naziv su jedna celina, pa stoje kao jedna slika.
+             Potpis ispod je deo zaglavlja, ne deo logotipa. -->
         <div>
-          <div class="leading-none" style="font-family:'Archivo',sans-serif; font-weight:600; font-size:1rem; letter-spacing:0.1em; color:#0E1114;">ŠTOK <span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">&amp;</span> KRILO</div>
-          <div style="font-family:'Inter',sans-serif; font-size:0.55rem; letter-spacing:0.15em; color:#9ca3af; margin-top:3px;">BALKANSKO TRŽIŠTE PROZORA I FASADA</div>
+          <img src="/assets/brend/stok-krilo-tamni.png" alt="ŠTOK &amp; KRILO"
+               width="873" height="202"
+               style="height:26px;width:auto;display:block;" />
+          <div style="font-family:'Inter',sans-serif; font-size:0.55rem; letter-spacing:0.15em; color:#9ca3af; margin-top:5px;">BALKANSKO TRŽIŠTE PROZORA I FASADA</div>
         </div>
       </div>
       <!-- Desktop Nav -->
@@ -242,7 +241,7 @@ tailwind.config = {
   <!-- ŠTA OVO ZNAČI ZA BALKAN? -->
   <section class="bg-white border-b border-gray-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-      <div style="border-left:4px solid #1a3a5c; padding-left:1.5rem; background:#f8fafc; padding: 1.5rem 1.5rem 1.5rem 2rem; border-left:4px solid #1a3a5c;">
+      <div style="border-left:4px solid #17284F; padding-left:1.5rem; background:#f8fafc; padding: 1.5rem 1.5rem 1.5rem 2rem; border-left:4px solid #17284F;">
         <div class="tag text-brand mb-2">ŠTA OVO ZNAČI ZA BALKAN?</div>
         <p class="text-gray-700 text-base leading-relaxed mb-4">"Promena cene aluminijuma direktno utiče na ulazne troškove proizvođača aluminijumske stolarije. Proizvođači koji rade sa manjim zalihama mogu prvi osetiti promenu troškova."</p>
         <div class="mb-4">
@@ -665,7 +664,7 @@ tailwind.config = {
         <div class="tag text-gray-400 mb-3">TRŽIŠTA BEZ PODATAKA</div>
         <div class="space-y-4" id="bar-gaps"></div>
       </div>
-      <div class="bg-brand text-white p-6 flex flex-col justify-between" style="background:#1a3a5c">
+      <div class="bg-brand text-white p-6 flex flex-col justify-between" style="background:#17284F">
         <div>
           <div class="tag mb-3" style="color:#9fc0e0">PRIJAVITE SE U PANEL</div>
           <div class="font-serif text-xl font-bold mb-3 leading-snug">Vaš broj naspram proseka — pre javne objave</div>
@@ -857,7 +856,7 @@ tailwind.config = {
 
         <!-- Klaes -->
         <div class="tool-card" data-category="erp cnc">
-          <div class="bg-white border border-gray-200 p-6 h-full flex flex-col" style="border-top: 3px solid #1a3a5c;">
+          <div class="bg-white border border-gray-200 p-6 h-full flex flex-col" style="border-top: 3px solid #17284F;">
             <div class="flex items-start justify-between mb-4">
               <div>
                 <div class="flex items-center gap-2 mb-1">
@@ -884,7 +883,7 @@ tailwind.config = {
 
         <!-- Orgadata LogiKal -->
         <div class="tool-card" data-category="cad kalkulacija">
-          <div class="bg-white border border-gray-200 p-6 h-full flex flex-col" style="border-top: 3px solid #1a3a5c;">
+          <div class="bg-white border border-gray-200 p-6 h-full flex flex-col" style="border-top: 3px solid #17284F;">
             <div class="flex items-start justify-between mb-4">
               <div>
                 <div class="flex items-center gap-2 mb-1">
@@ -1020,16 +1019,10 @@ tailwind.config = {
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-10">
       <div class="col-span-2 sm:col-span-1">
         <div class="flex items-center gap-2 mb-3">
-          <!-- Negativ verzija znaka: bijeli potezi na tamnoj podlozi -->
-          <svg width="26" height="29" viewBox="0 0 110 115" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <g transform="translate(15,10)">
-              <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M32,16 V55 H82 V94" stroke="#FAFAF9"/>
-                <path d="M12,34 V75 H62" stroke="rgba(250,250,249,0.6)"/>
-              </g>
-            </g>
-          </svg>
-          <div style="font-family:'Archivo',sans-serif; font-weight:600; font-size:0.9rem; letter-spacing:0.1em; color:#FAFAF9;">ŠTOK <span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">&amp;</span> KRILO</div>
+          <!-- Negativ verzija logotipa za tamnu podlogu -->
+          <img src="/assets/brend/stok-krilo-beli.png" alt="ŠTOK &amp; KRILO"
+               width="873" height="202"
+               style="height:24px;width:auto;display:block;" />
         </div>
         <div class="text-gray-500 text-xs tracking-widest mb-4">BALKANSKO TRŽIŠTE PROZORA I FASADA</div>
         <p class="text-gray-400 text-xs leading-relaxed">Industrijski informacioni centar za industriju prozora, vrata, stakla i fasada na Balkanu.</p>
@@ -1636,7 +1629,7 @@ function renderHero() {
   const slikaHero = imaFoto(featured) ? featured.img : (fHero ? fotoUrl(fHero, 1400) : null);
   const heroIlustracija = Boolean(fHero && fHero.il);
   const bgStyle = slikaHero
-    ? `background:url('${slikaHero}') center/cover no-repeat; background-color:#1a3a5c;`
+    ? `background:url('${slikaHero}') center/cover no-repeat; background-color:#17284F;`
     : koricaPozadina(featured, true);
 
   const featuredIdx = newsItems.indexOf(featured);
@@ -1855,8 +1848,8 @@ function renderNews(filter) {
   } catch(e) { console.error('renderNews error:', e); }
 }
 function tagColor(cat) {
-  const map = { investicije: '#1a3a5c', proizvodi: '#7c3aed', balkan: '#0284c7', svet: '#6b7280', kompanije: '#b45309', tehnologija: '#166534', regulativa: '#dc2626' };
-  return map[cat] || '#1a3a5c';
+  const map = { investicije: '#17284F', proizvodi: '#7c3aed', balkan: '#0284c7', svet: '#6b7280', kompanije: '#b45309', tehnologija: '#166534', regulativa: '#dc2626' };
+  return map[cat] || '#17284F';
 }
 
 function filterNews(cat, btn) {
@@ -2175,8 +2168,8 @@ function renderEdu(data) {
   `).join('');
 }
 function eduColor(cat) {
-  const m = { prodaja: '#1a3a5c', proizvodnja: '#166534', montaza: '#7c3aed', tehnika: '#0284c7', marketing: '#b45309', ai: '#111827', menadžment: '#1a3a5c' };
-  return m[cat] || '#1a3a5c';
+  const m = { prodaja: '#17284F', proizvodnja: '#166534', montaza: '#7c3aed', tehnika: '#0284c7', marketing: '#b45309', ai: '#111827', menadžment: '#17284F' };
+  return m[cat] || '#17284F';
 }
 function eduColorDark(cat) {
   const m = { prodaja: '#2563a8', proizvodnja: '#15803d', montaza: '#6d28d9', tehnika: '#0369a1', marketing: '#92400e', ai: '#1f2937', menadžment: '#2563a8' };
@@ -2196,7 +2189,7 @@ function renderEvents(data) {
   grid.innerHTML = data.map((e, i) => `
     <div class="bg-white border border-gray-100 p-5 card-hover cursor-pointer" onclick="showToast('Detalji sajma: ${e.name}')">
       <div class="flex items-start gap-4">
-        <div style="background:#1a3a5c; min-width:56px; height:56px;" class="flex items-center justify-center flex-shrink-0">
+        <div style="background:#17284F; min-width:56px; height:56px;" class="flex items-center justify-center flex-shrink-0">
           <span class="text-white font-bold text-xs text-center leading-tight px-1">${e.name.split(' ')[0]}</span>
         </div>
         <div class="flex-1">
@@ -2768,7 +2761,7 @@ function renderBarometarChart(klasa, bazna) {
   if (!cv || typeof Chart === 'undefined') return;
   const labels = BAROMETAR.trzista.map(t => t.ime);
   const vals = BAROMETAR.trzista.map(t => Math.round(barKorpa(t.kod, klasa) / bazna * 100));
-  const boje = BAROMETAR.trzista.map(t => t.kod === BAROMETAR.baza ? '#94a3b8' : '#1a3a5c');
+  const boje = BAROMETAR.trzista.map(t => t.kod === BAROMETAR.baza ? '#94a3b8' : '#17284F');
 
   if (_barChart) _barChart.destroy();
   _barChart = new Chart(cv.getContext('2d'), {
@@ -3403,12 +3396,12 @@ function fotoPotpisHtml(f) {
 // isti naslov uvek daje istu sliku, a dve vesti se ne poklapaju. Motiv je štok
 // i krilo — okvir, krilo, podela, staklo.
 const KORICA_BOJA = {
-  trziste:    '#1a3a5c', kompanije:  '#b45309', proizvodnja: '#475569',
+  trziste:    '#17284F', kompanije:  '#b45309', proizvodnja: '#475569',
   tehnologija:'#166534', proizvodi:  '#6d28d9', standardi:   '#0f766e',
   investicije:'#1e40af', stavovi:    '#9f1239', tehnika:     '#475569',
   regulativa: '#b91c1c', balkan:     '#0369a1', svet:        '#475569',
 };
-function koricaBoja(n) { return KORICA_BOJA[(n && n.cat) || ''] || '#1a3a5c'; }
+function koricaBoja(n) { return KORICA_BOJA[(n && n.cat) || ''] || '#17284F'; }
 
 // Fotografija se prikazuje samo ako je stvarna. Stare vesti u bazi i dalje nose
 // stok adresu u polju img; ona se preskače, ne briše.

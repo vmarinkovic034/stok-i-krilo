@@ -125,6 +125,9 @@ function strana(n, srodne) {
 <meta name="twitter:title" content="${naslov}" />
 <meta name="twitter:description" content="${opis}" />
 <meta name="twitter:image" content="${esc(slika)}" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brend/znak-32.png" />
+<link rel="apple-touch-icon" href="/assets/brend/znak-180.png" />
+<meta name="theme-color" content="#17284F" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
@@ -132,35 +135,36 @@ function strana(n, srodne) {
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,system-ui,sans-serif;background:#fafafa;color:#111;line-height:1.6}
-  a{color:#1a3a5c}
+  a{color:#17284F}
   .traka{background:#fff;border-bottom:1px solid #e5e7eb}
   .sredina{max-width:760px;margin:0 auto;padding:0 20px}
   .zaglavlje{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-family:Playfair Display,serif;font-weight:800;font-size:19px;letter-spacing:.02em;color:#0f172a;text-decoration:none}
-  .logo span{display:block;font-family:Inter,sans-serif;font-size:9px;font-weight:600;letter-spacing:.18em;color:#9ca3af;text-transform:uppercase;margin-top:2px}
+  .logo{display:block;text-decoration:none}
+  .logo img{height:24px;width:auto;display:block}
+  .logo span{display:block;font-family:Inter,sans-serif;font-size:9px;font-weight:600;letter-spacing:.18em;color:#9ca3af;text-transform:uppercase;margin-top:5px}
   .meni{display:flex;gap:18px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
   .meni a{color:#4b5563;text-decoration:none}
-  .meni a:hover{color:#1a3a5c}
+  .meni a:hover{color:#17284F}
   article{background:#fff;border:1px solid #e9ebee;margin:28px auto;padding:38px 42px 44px;max-width:760px}
-  .rubrika{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1a3a5c;margin-bottom:12px}
+  .rubrika{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#17284F;margin-bottom:12px}
   h1{font-family:Playfair Display,serif;font-size:34px;line-height:1.2;font-weight:800;color:#0b1220;margin-bottom:16px}
   .podaci{font-size:13px;color:#8b93a1;padding-bottom:18px;border-bottom:1px solid #f0f1f3;margin-bottom:24px}
-  .podaci a{color:#1a3a5c;text-decoration:none}
+  .podaci a{color:#17284F;text-decoration:none}
   .slika{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-bottom:8px;background:#eef1f4}
   .potpis{font-size:11px;color:#a3a9b4;margin-bottom:26px}
   .telo p{margin-bottom:17px;font-size:17px;color:#2b3340}
   .uvod{font-size:18px;color:#4b5563;font-weight:500;margin-bottom:22px}
-  .prijava{margin-top:36px;padding:24px;background:#0f1f33;color:#fff}
+  .prijava{margin-top:36px;padding:24px;background:#17284F;color:#fff}
   .prijava h2{font-family:Playfair Display,serif;font-size:20px;margin-bottom:6px}
   .prijava p{font-size:14px;color:#9fb2c8;margin-bottom:14px}
   .prijava form{display:flex;gap:8px;flex-wrap:wrap}
   .prijava input{flex:1;min-width:200px;padding:11px 13px;border:1px solid #2b4360;background:#fff;font-size:14px;font-family:inherit}
-  .prijava button{padding:11px 22px;background:#f3b43f;color:#10243c;border:none;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+  .prijava button{padding:11px 22px;background:#f3b43f;color:#17284F;border:none;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
   .prijava .poruka{font-size:13px;color:#9fe3b0;margin-top:10px;display:none}
   .srodno{max-width:760px;margin:0 auto 46px;padding:0 20px}
   .srodno h2{font-family:Playfair Display,serif;font-size:21px;margin-bottom:14px;color:#0b1220}
   .blok{display:block;background:#fff;border:1px solid #e9ebee;padding:16px 18px;margin-bottom:10px;text-decoration:none}
-  .blok:hover{border-color:#1a3a5c}
+  .blok:hover{border-color:#17284F}
   .naslovic{font-family:Playfair Display,serif;font-size:17px;font-weight:700;color:#0b1220;line-height:1.3;margin:4px 0}
   .datum{font-size:12px;color:#9ca3af}
   .podnozje{background:#0b1220;color:#8b98a8;font-size:13px;padding:26px 0;text-align:center}
@@ -172,7 +176,7 @@ function strana(n, srodne) {
 
 <div class="traka">
   <div class="sredina zaglavlje">
-    <a href="/" class="logo">ŠTOK &amp; KRILO<span>Balkansko tržište prozora i fasada</span></a>
+    <a href="/" class="logo"><img src="/assets/brend/stok-krilo-tamni.png" alt="ŠTOK &amp; KRILO" width="873" height="202" /><span>Balkansko tržište prozora i fasada</span></a>
     <nav class="meni">
       <a href="/vesti">Vesti</a><a href="/cene">Cene</a><a href="/barometar">Barometar</a>
       <a href="/kompanije">Kompanije</a><a href="/tenderi">Tenderi</a>
@@ -203,6 +207,7 @@ function strana(n, srodne) {
 ${srodne.length ? '<div class="srodno"><h2>Još iz industrije</h2>' + drugeVesti + '</div>' : ''}
 
 <div class="podnozje">
+  <img src="/assets/brend/stok-krilo-beli.png" alt="ŠTOK &amp; KRILO" width="873" height="202" style="height:22px;width:auto;margin:0 auto 14px;display:block;opacity:.9" />
   <a href="/">Početna</a><a href="/vesti">Vesti</a><a href="/barometar">Barometar cena</a><a href="/sajmovi">Sajmovi</a>
   <div style="margin-top:10px;color:#5d6b7c">ŠTOK I KRILO · industrijski portal za prozore, vrata, staklo i fasade</div>
 </div>
@@ -229,7 +234,7 @@ function nemaVesti() {
     '<!DOCTYPE html><html lang="sr-Latn"><head><meta charset="utf-8">' +
     '<title>Vest nije pronađena — ŠTOK I KRILO</title><meta name="robots" content="noindex">' +
     '<style>body{font-family:Inter,system-ui,sans-serif;background:#fafafa;color:#111;text-align:center;padding:90px 20px}' +
-    'a{color:#1a3a5c}</style></head><body><h1>Ove vesti nema</h1>' +
+    'a{color:#17284F}</style></head><body><h1>Ove vesti nema</h1>' +
     '<p>Moguće je da je adresa pogrešno prepisana.</p>' +
     '<p><a href="/vesti">Pogledajte najnovije vesti</a></p></body></html>',
     { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } }
