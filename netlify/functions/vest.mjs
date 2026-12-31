@@ -138,9 +138,9 @@ function strana(n, srodne) {
   a{color:#17284F}
   .traka{background:#fff;border-bottom:1px solid #e5e7eb}
   .sredina{max-width:760px;margin:0 auto;padding:0 20px}
-  .zaglavlje{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .zaglavlje{display:flex;align-items:center;justify-content:space-between;height:76px}
   .logo{display:block;text-decoration:none}
-  .logo img{height:24px;width:auto;display:block}
+  .logo img{height:34px;width:auto;display:block}
   .logo span{display:block;font-family:Inter,sans-serif;font-size:9px;font-weight:600;letter-spacing:.18em;color:#9ca3af;text-transform:uppercase;margin-top:5px}
   .meni{display:flex;gap:18px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
   .meni a{color:#4b5563;text-decoration:none}
