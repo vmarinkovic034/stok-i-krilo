@@ -112,12 +112,12 @@ tailwind.config = {
       <div class="flex-shrink-0 cursor-pointer flex items-center gap-3" onclick="showPage('home')">
         <!-- Logotip: znak i naziv su jedna celina, pa stoje kao jedna slika.
              Potpis ispod je deo zaglavlja, ne deo logotipa. -->
-        <div>
-          <img src="/assets/brend/stok-krilo-tamni.png" alt="ŠTOK &amp; KRILO"
-               width="873" height="202"
-               style="height:26px;width:auto;display:block;" />
-          <div style="font-family:'Inter',sans-serif; font-size:0.55rem; letter-spacing:0.15em; color:#9ca3af; margin-top:5px;">BALKANSKO TRŽIŠTE PROZORA I FASADA</div>
-        </div>
+        <!-- Logotip već nosi naziv, pa slogan ne stoji uz njega: ispisan ispod
+             bio je širi od samog logotipa i naslanjao se na navigaciju.
+             Slogan stoji u podnožju i na stranama vesti. -->
+        <img src="/assets/brend/stok-krilo-tamni.png" alt="ŠTOK &amp; KRILO"
+             width="873" height="202"
+             style="height:30px;width:auto;display:block;" />
       </div>
       <!-- Desktop Nav -->
       <nav class="desktop-nav flex items-center gap-6">
