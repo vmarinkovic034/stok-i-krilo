@@ -239,25 +239,21 @@ export const SOURCES = [
   // Britanski list o staklu i stolariji, uređuje ga Mark Tompson. Za razliku
   // od ostalih britanskih izvora piše o poslovnoj strani branše — otkupima,
   // stečajevima, kretanju tražnje — a ne o proizvodima. Feed daje desetak
-  // stavki, objavljuje dnevno. Dodato 31. 12. 2026.
+  // stavki, objavljuje dnevno. robots.txt je kratak, ne zabranjuje feed i ne
+  // imenuje nijednog AI bota (provereno 31. 12. 2026). Dodato 31. 12. 2026.
   { id: 'glazingtoday', name: 'Glazing Today', lang: 'en', region: 'UK', tier: 1,
     rss: 'https://glazingtoday.com/feed/' },
 
-  // Nemački stručni list „Glas Fenster Fassade". Prvi javlja stečajeve
-  // nemačkih proizvođača i prognoze udruženja, što GLASWELT ponekad propusti.
-  // Dvadeset stavki u feedu, dnevno nekoliko. Dodato 31. 12. 2026.
-  { id: 'gff', name: 'GFF Magazin', lang: 'de', region: 'Nemacka', tier: 1,
-    rss: 'https://www.gff-magazin.de/feed/' },
+  // GFF Magazin („Glas Fenster Fassade") nije uzet. Feed radi i sadržaj je
+  // dobar, ali u robots.txt stoji izričita rezervacija prava po § 44b UrhG:
+  // pristup robotima bez njihove dozvole je zabranjen. Dozvola se traži na
+  // produktmanager@holzmann-medien.de (provereno 31. 12. 2026).
 
   // ── DOMAĆI IZVORI ──────────────────────────────────────────────────────
-  // Strukovni list za stolariju na srpskom i hrvatskom, jedini takav u regionu.
-  // Nije opšti portal, pa ne ide kroz filter po rečima — ali naplaćuje objave,
-  // pa nosi `odbaci`: prepoznatljiva saopštenja firmi ispadaju pre modela.
-  // Istovremeno nam je i konkurent, zato važi uredničko pravilo: kratka vest
-  // sa linkom na original, nikad prepričan ceo tekst. Dodato 31. 12. 2026.
-  { id: 'prozorivrata', name: 'Prozori + Vrata', lang: 'sr', region: 'Srbija', tier: 1,
-    odbaci: true, dubina: 25,
-    rss: 'https://www.prozorivrata.com/feed/' },
+  // prozorivrata.com ostaje izvan izvora. Jeste jedini strukovni list za
+  // stolariju na srpskom, ali mu robots.txt nosi `Disallow: */feed/` za sve
+  // botove (provereno 31. 12. 2026), pa povlačenje feeda nije dozvoljeno.
+  // Prati se kao konkurencija, ne kao izvor.
 
   // Opšti građevinski portali, ne specijalizovani za stolariju. Zato nose
   // oznaku opsti: true — propuštaju se samo stavke čiji naslov ili najava
