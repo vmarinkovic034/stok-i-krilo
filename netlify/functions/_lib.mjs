@@ -7,6 +7,9 @@ export const STORE = 'stok-vesti';
 export const KEY_DRAFTS = 'drafts.json';
 export const KEY_APPROVED = 'approved.json';
 export const KEY_SEEN = 'seen-urls.json';
+// Zašto vest nije objavljena: razlog koji model vrati kad preskoči stavku.
+// Čuva se poslednjih dvadeset pokretanja, da se vidi koji izvor stalno pada.
+export const KLJUC_ODBIJENE = 'odbijene.json';
 // Izveštaj poslednjeg pokretanja. Background funkcija odmah vrati 202 i svoj
 // rezultat ostavlja samo u Netlify logovima — ovde ga čuvamo da urednik vidi
 // šta se desilo i bez otvaranja Netlify panela.
@@ -144,6 +147,23 @@ export function ticeSeStolarije(item, reci = KLJUCNE_RECI) {
   return reci.some(k => t.includes(normRec(k)));
 }
 
+// Reči po kojima se prepoznaje plaćeni tekst na strukovnom portalu: pohvala
+// proizvoda bez događaja iza sebe. Koriste se samo na izvorima koji nose
+// `odbaci`, jer na opštim portalima iste reči stoje i u pravim vestima.
+export const RECI_SAOPSTENJE = [
+  'vodećim poslodavcima', 'mesto gde znanje', 'savremeni aluminijumski sistemi',
+  'nova generacija', 'vrhunskog kvaliteta', 'za moderan i bezbedan',
+  'savršen izbor', 'pravi izbor', 'idealno rešenje', 'rešenje za vaš dom',
+  'zašto izabrati', 'zašto baš', 'predstavlja novi', 'ponosno predstavlja',
+  'u ponudi kompanije', 'ekskluzivni zastupnik', 'promocija', 'akcija',
+];
+
+// Vraća true ako stavka liči na saopštenje, pa je ne treba slati modelu.
+export function liciNaSaopstenje(item, reci = RECI_SAOPSTENJE) {
+  const t = normRec((item.title || '') + ' ' + (item.summary || '') + ' ' + (item.excerpt || ''));
+  return reci.some(k => t.includes(normRec(k)));
+}
+
 // ── IZVORI ────────────────────────────────────────────────────────────────
 export const SOURCES = [
   // stranicenje: feed podržava ?paged=N, pa se može ići unazad kroz arhivu.
@@ -153,9 +173,10 @@ export const SOURCES = [
     html: 'https://www.glaswelt.de/',
     linkPattern: /href="(\/(?:glas|fenster|fassade|fensterbau)\/[a-z0-9-]{20,})"/gi,
     base: 'https://www.glaswelt.de' },
-  { id: 'oknonet', name: 'OknoNet', lang: 'pl', region: 'Poljska', tier: 1,
-    html: 'https://oknonet.pl/',
-    linkPattern: /href="(https:\/\/oknonet\.pl\/[a-z0-9-]{25,}\/)"/gi },
+  // OknoNet je izbačen 31. 12. 2026. Dao je trinaest vesti, a poslednju
+  // 15. 10. 2026. Sajt je u međuvremenu stavljen iza Cloudflare provere:
+  // ni običan pregledač je ne prođe odmah, a bot nikako. Poljska ostaje bez
+  // izvora dok se ne nađe list koji daje feed.
   // Ranije se čitao HTML stranice regularnim izrazom i to je prestalo da vraća
   // išta čim je sajt promenio šablon. Sajt nudi svoj feed, pa nema razloga da
   // pogađamo strukturu stranice.
@@ -215,7 +236,25 @@ export const SOURCES = [
     linkPattern: /href="(\/news\/[a-z0-9-]{20,})"/gi,
     base: 'https://www.glassonweb.com' },
 
+  // Britanski list o staklu i stolariji, uređuje ga Mark Tompson. Za razliku
+  // od ostalih britanskih izvora piše o poslovnoj strani branše — otkupima,
+  // stečajevima, kretanju tražnje — a ne o proizvodima. Feed daje desetak
+  // stavki, objavljuje dnevno. robots.txt je kratak, ne zabranjuje feed i ne
+  // imenuje nijednog AI bota (provereno 31. 12. 2026). Dodato 31. 12. 2026.
+  { id: 'glazingtoday', name: 'Glazing Today', lang: 'en', region: 'UK', tier: 1,
+    rss: 'https://glazingtoday.com/feed/' },
+
+  // GFF Magazin („Glas Fenster Fassade") nije uzet. Feed radi i sadržaj je
+  // dobar, ali u robots.txt stoji izričita rezervacija prava po § 44b UrhG:
+  // pristup robotima bez njihove dozvole je zabranjen. Dozvola se traži na
+  // produktmanager@holzmann-medien.de (provereno 31. 12. 2026).
+
   // ── DOMAĆI IZVORI ──────────────────────────────────────────────────────
+  // prozorivrata.com ostaje izvan izvora. Jeste jedini strukovni list za
+  // stolariju na srpskom, ali mu robots.txt nosi `Disallow: */feed/` za sve
+  // botove (provereno 31. 12. 2026), pa povlačenje feeda nije dozvoljeno.
+  // Prati se kao konkurencija, ne kao izvor.
+
   // Opšti građevinski portali, ne specijalizovani za stolariju. Zato nose
   // oznaku opsti: true — propuštaju se samo stavke čiji naslov ili najava
   // pominju prozore, vrata, staklo, fasadu ili okov. Bez tog filtera bi se
@@ -246,13 +285,11 @@ export const SOURCES = [
   // imaju svoje oznake i prolaze kroz prevod.
   { id: 'porta3', name: 'Porta3', lang: 'mk', region: 'Makedonija', tier: 1, opsti: true, dubina: 25, stranicenje: true,
     rss: 'https://www.porta3.mk/feed/' },
-  { id: 'akta', name: 'Akta.ba', lang: 'sr', region: 'BiH', tier: 1, opsti: true, dubina: 40,
-    rss: 'https://www.akta.ba/rss' },
-  { id: 'ecoportal', name: 'Ecoportal.me', lang: 'sr', region: 'Crna Gora', tier: 1, opsti: true, dubina: 30, stranicenje: true,
-    rss: 'https://www.ecoportal.me/feed/' },
-  { id: 'stroitel', name: 'Строител', lang: 'bg', region: 'Bugarska', tier: 1,
-    opsti: true, kljucne: KLJUCNE_BG, dubina: 40,
-    rss: 'https://vestnikstroitel.bg/rss' },
+  // Akta.ba, Ecoportal.me i Строител izbačeni 31. 12. 2026. Feedovi im rade i
+  // objavljuju svakodnevno, ali za tri meseca nijedna njihova stavka nije
+  // prošla filter: to su opšti portali koji pišu o zdravstvu, ozonskoj rupi i
+  // gradskom prevozu, a o stolariji skoro nikad. Bosna, Crna Gora i Bugarska
+  // ostaju bez izvora dok se ne nađe list koji prati branšu.
   { id: 'b2green', name: 'B2Green', lang: 'el', region: 'Grcka', tier: 1,
     opsti: true, kljucne: KLJUCNE_GR, dubina: 40, stranicenje: true,
     rss: 'https://news.b2green.gr/feed' },
@@ -397,6 +434,16 @@ export async function fetchSource(src, limit = 5, strane = 1) {
       const pre = stavke.length;
       stavke = stavke.filter(x => ticeSeStolarije(x, src.kljucne || KLJUCNE_RECI));
       console.log('[' + src.id + '] filter: ' + stavke.length + ' od ' + pre);
+    }
+    // Strukovni list koji naplaćuje objave: prepoznatljiva saopštenja ispadaju
+    // pre nego što se na njih potroši model. Bez ovoga bismo konkurentu
+    // besplatno raznosili reklame njegovih oglašivača.
+    if (src.odbaci) {
+      const pre = stavke.length;
+      stavke = stavke.filter(x => !liciNaSaopstenje(x));
+      if (stavke.length !== pre) {
+        console.log('[' + src.id + '] saopstenja odbacena: ' + (pre - stavke.length));
+      }
     }
     return stavke.slice(0, limit);
   }

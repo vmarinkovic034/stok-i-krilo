@@ -6,7 +6,8 @@
 //      ako ima problema, JEDAN popravni krug -> nacrt ide uredniku.
 // Ništa ne ide na sajt bez ljudskog odobrenja.
 // ==========================================================================
-import { fetchAll, readJSON, writeJSON, KEY_DRAFTS, KEY_SEEN, KEY_APPROVED, json, naslovKljuc, naslovSlican } from './_lib.mjs';
+import { fetchAll, readJSON, writeJSON, KEY_DRAFTS, KEY_SEEN, KEY_APPROVED, json, naslovKljuc, naslovSlican, KLJUC_ODBIJENE
+} from './_lib.mjs';
 import { proveri, proveriPonavljanje, MARKER } from './_kvalitet.mjs';
 
 const MODEL = 'claude-sonnet-5-5';
@@ -395,14 +396,26 @@ export async function generisi({ poIzvoru = 4, maks = MAX_NOVIH, strane = 1, od 
   const now = new Date().toISOString();
   const dodati = [];
   let popravljeno = 0;
+  // Model vraća razlog kad preskoči vest, ali se taj razlog do sada nigde nije
+  // beležio — vest bi tiho nestala i niko nije mogao da vidi zašto izvor ćuti.
+  // Odatle i pitanje zašto Double Glazing Blogger mesecima ne daje nijednu vest.
+  const odbijene = [];
 
   for (let i = 0; i < napisano.length; i++) {
     const w0 = napisano[i];
     const src = novi[i];
     if (!src) continue;
     if (neuspeli.has(i)) continue;
-    if (w0 && w0.skip) { seen.push(src.url); continue; }
-    if (!w0 || !w0.title || !w0.body) { seen.push(src.url); continue; }
+    if (w0 && w0.skip) {
+      odbijene.push({ izvor: src.source, naslov: (src.title || '').slice(0, 90),
+                      razlog: (w0.razlog || 'bez razloga').slice(0, 160) });
+      seen.push(src.url); continue;
+    }
+    if (!w0 || !w0.title || !w0.body) {
+      odbijene.push({ izvor: src.source, naslov: (src.title || '').slice(0, 90),
+                      razlog: 'model nije vratio tekst' });
+      seen.push(src.url); continue;
+    }
 
     const objavljeno = parsirajDatum(src.published);
     const izvorTekst = (src.excerpt || '') + '\n' + (src.summary || '') + '\n' + (src.title || '');
@@ -461,8 +474,18 @@ export async function generisi({ poIzvoru = 4, maks = MAX_NOVIH, strane = 1, od 
     d.provera.status = 'problem';
   }
 
+  // Spisak odbijenih ide i u log, da se posle jednog pokretanja vidi koji izvor
+  // sistematski pada i zbog čega.
+  for (const o of odbijene) {
+    console.log('[odbijeno] ' + o.izvor + ' — ' + o.naslov + ' — ' + o.razlog);
+  }
+
   await writeJSON(KEY_DRAFTS, [...dodati, ...drafts].slice(0, 100));
   await writeJSON(KEY_SEEN, seen.slice(-800));
+  await writeJSON(KLJUC_ODBIJENE, [
+    { kada: now, stavke: odbijene },
+    ...(await readJSON(KLJUC_ODBIJENE, [])),
+  ].slice(0, 20));
 
   return json({
     ok: true,
@@ -471,6 +494,7 @@ export async function generisi({ poIzvoru = 4, maks = MAX_NOVIH, strane = 1, od 
     nacrta: dodati.length,
     popravljeno,
     preskoceno: novi.length - dodati.length,
+    odbijene,
     greske: errors,
     padovi,
     poIzvoru: brojPoIzvoru,
