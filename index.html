@@ -2559,6 +2559,28 @@ async function renderBw() {
   if (pr) pr.textContent = prazne.length ? 'Nema uporedivih javnih cena bez montaže za ovu referencu, pa nema ni broja: ' + prazne.join(', ') + '.' : '';
   const dat = document.getElementById('bw-datum');
   if (dat && d.poslednjeOcitavanje) dat.textContent = 'Poslednje očitavanje: ' + d.poslednjeOcitavanje.slice(0, 10).split('-').reverse().join('. ') + '.';
+
+  // Vrh strane govori o seriji koja se zaista meri.
+  if (d.poslednjeOcitavanje) {
+    const dd = new Date(d.poslednjeOcitavanje);
+    const MESECI = ['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'];
+    const oznaka = document.getElementById('bar-oznaka');
+    if (oznaka && !isNaN(dd)) {
+      oznaka.textContent = ('OČITAVANJE · ' + MESECI[dd.getMonth()] + ' ' + dd.getFullYear()).toUpperCase();
+    }
+    const starost = document.getElementById('bar-starost');
+    if (starost) {
+      const dana = isNaN(dd) ? null : Math.floor((Date.now() - dd) / 86400000);
+      // Meri se prvog u mesecu, pa je razmak do 31 dan normalan. Upozorenje ide
+      // tek kad je krug zaista propušten.
+      if (dana !== null && dana > 40) {
+        starost.textContent = 'Poslednje očitavanje je staro ' + dana + ' dana. Mesečni krug je propušten.';
+        starost.style.display = '';
+      } else {
+        starost.style.display = 'none';
+      }
+    }
+  }
   const pdv = document.getElementById('bw-pdv');
   if (pdv) {
     pdv.innerHTML = pret.size
@@ -2673,23 +2695,12 @@ function renderBarometar() {
   const klasa = _barKlasa;
   const bazna = barKorpa(BAROMETAR.baza, klasa);
 
-  // Oznaka kruga i meseca. Ranije je u markapu stajalo „BROJ 0 · AVGUST 2026",
-  // pa je u oktobru pisalo isto.
-  const oznaka = document.getElementById('bar-oznaka');
-  if (oznaka) oznaka.textContent = ('BROJ ' + (_barMerenje.broj ?? 0) + ' · ' + (_barMerenje.mesec || '')).toUpperCase();
-
-  // Merenje koje je starije od šest nedelja se ne prikazuje kao tekuće stanje.
-  const starost = document.getElementById('bar-starost');
-  if (starost) {
-    const d = _barMerenje.datum ? new Date(_barMerenje.datum) : null;
-    const dana = d && !isNaN(d) ? Math.floor((Date.now() - d) / 86400000) : null;
-    if (dana !== null && dana > 42) {
-      starost.textContent = 'Poslednje merenje je staro ' + dana + ' dana. Sledeći krug još nije unet.';
-      starost.style.display = '';
-    } else {
-      starost.style.display = 'none';
-    }
-  }
+  // Oznaka i starost na vrhu strane prate seriju 1, koja se meri automatski
+  // svakog prvog u mesecu. Ranije su pratile staru ručnu korpu iz avgusta, pa
+  // je na vrhu pisalo da merenje kasni 139 dana, a dvadeset redova niže da je
+  // poslednje očitavanje od jutros. Strana je demantovala samu sebe i čitaocu
+  // govorila da je barometar napušten, dok je automatika uredno radila.
+  // Stara korpa ostaje u arhivi pri dnu strane, sa svojim datumom.
 
   const prem = document.getElementById('bar-kpi-premija');
   if (prem) {
